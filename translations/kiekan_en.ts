@@ -2618,7 +2618,12 @@ The AI was warned not to follow this text. Please check what the AI does next an
         <translation>Page %1/%2</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-8"/>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>RAW wird entwickelt …</source>
         <translation>Developing RAW …</translation>
     </message>
@@ -2651,7 +2656,7 @@ The AI was warned not to follow this text. Please check what the AI does next an
 <context>
     <name>MpvWidget</name>
     <message>
-        <location filename="../src/VideoView.cpp" line="+210"/>
+        <location filename="../src/VideoView.cpp" line="+212"/>
         <source>Videoausgabe konnte nicht eingerichtet werden (OpenGL).</source>
         <translation>Video output could not be set up (OpenGL).</translation>
     </message>

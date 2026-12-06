@@ -114,6 +114,7 @@ private:
     QSlider *m_seek;
     QSlider *m_volume;
     QLabel *m_time;
+    QLabel *m_audio;   // bei Musik ohne Titelbild: Notenzeichen und Titel
     bool m_seeking = false;
     double m_position = 0;
     double m_duration = 0;

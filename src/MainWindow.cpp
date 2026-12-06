@@ -3036,7 +3036,7 @@ void MainWindow::updateStatus()
         parts << tr("Kann nicht geöffnet werden: %1").arg(m_loadError);
 #ifdef KIEKAN_HAVE_MPV
     } else if (m_kind == Kind::Video && m_video) {
-        parts << tr("Video");
+        parts << (Media::isAudio(m_path) ? tr("Audio") : tr("Video"));
         if (m_video->videoSize().isValid())
             parts << QStringLiteral("%1 × %2").arg(m_video->videoSize().width()).arg(m_video->videoSize().height());
         parts << humanSize(QFileInfo(m_path).size());

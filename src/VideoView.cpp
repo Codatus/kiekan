@@ -5,7 +5,9 @@
 #include "VideoView.h"
 
 #include "Icons.h"
+#include "Media.h"
 
+#include <QFileInfo>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMouseEvent>
@@ -468,6 +470,17 @@ VideoView::VideoView(QWidget *parent)
     m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(0);
     m_layout->addWidget(m_mpv, 1);
+
+    // Musik hat kein Bild: Notenzeichen und Titel über der (schwarzen)
+    // Videofläche; ein eingebettetes Titelbild zeigt mpv selbst.
+    m_audio = new QLabel(m_mpv);
+    m_audio->setAlignment(Qt::AlignCenter);
+    m_audio->setWordWrap(true);
+    m_audio->setAttribute(Qt::WA_TransparentForMouseEvents);
+    m_audio->setStyleSheet(QStringLiteral("color: #ddd; background: transparent;"));
+    auto *audioLayout = new QVBoxLayout(m_mpv);
+    audioLayout->addWidget(m_audio);
+    m_audio->hide();
     m_layout->addWidget(m_controls);
 
     // Vollbild: Leiste nach kurzer Ruhe ausblenden, Mauszeiger ebenso.
@@ -504,6 +517,7 @@ VideoView::VideoView(QWidget *parent)
     });
     connect(m_mpv, &MpvWidget::videoSizeChanged, this, [this](const QSize &s) {
         m_videoSize = s;
+        m_audio->setVisible(!m_audio->text().isEmpty() && !s.isValid());
         Q_EMIT stateChanged();
     });
     connect(m_mpv, &MpvWidget::errorOccurred, this, &VideoView::errorOccurred);
@@ -521,6 +535,16 @@ bool VideoView::open(const QString &path)
     m_position = m_duration = 0;
     m_videoSize = QSize();
     m_seek->setRange(0, 0);
+    if (Media::isAudio(path)) {
+        QFont big = font();
+        m_audio->setText(QStringLiteral("<div style='font-size:%1pt'>♪</div><div style='font-size:%2pt'>%3</div>")
+                             .arg(big.pointSizeF() * 6).arg(big.pointSizeF() * 1.5)
+                             .arg(QFileInfo(path).completeBaseName().toHtmlEscaped()));
+        m_audio->show();
+    } else {
+        m_audio->clear();
+        m_audio->hide();
+    }
     m_mpv->command({QStringLiteral("loadfile"), path});
     m_mpv->setProperty("pause", false);
     updateTime();

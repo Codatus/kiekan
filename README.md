@@ -239,6 +239,9 @@ Programme diese Einstellung nicht selbst ändern; der Reiter „Dateizuordnung�
 - Filter-Plugins (siehe unten)
 - Deutsch und Englisch, automatisches Drehen nach EXIF abschaltbar
 - Videos (über libmpv) mit Bedienleiste; im Vollbild erscheint sie bei Mausbewegung
+- Musik und Ton (MP3, FLAC, OGG, Opus, M4A, WAV …) spielen ebenso, mit Titelbild aus der Datei
+  oder Notenzeichen und Titel. KiekAn! trägt sich dafür nicht als Standardprogramm ein –
+  öffnen per Blättern, Öffnen-Dialog oder „Öffnen mit“
   über dem Bild (Zeitleiste mit Zielzeit beim Überfahren, Klick springt dorthin);
   Einzelbilder kopieren und speichern
 - PDF-Seiten (über QtPdf) und mehrseitige TIFFs seitenweise blättern

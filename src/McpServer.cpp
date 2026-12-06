@@ -379,7 +379,8 @@ QString untrusted(const QString &text, const QString &source, const QStringList 
 QImage loadImage(const QString &path, int page, LoadResult *info = nullptr, bool full = false)
 {
     if (Media::isVideo(path))
-        fail(QStringLiteral("videos are not supported by this tool; use viewer_show and viewer_get_image for a frame"));
+        fail(Media::isAudio(path) ? QStringLiteral("audio files have no image")
+                                  : QStringLiteral("videos are not supported by this tool; use viewer_show and viewer_get_image for a frame"));
     const LoadResult r = ImageLoader::decode(path, page, 200, full);
     if (r.image.isNull())
         fail(QStringLiteral("cannot read %1: %2").arg(path, r.error));
@@ -724,7 +725,7 @@ QJsonArray McpServer::listMedia(const QJsonObject &args)
         QString type = QStringLiteral("image");
         QString dims;
         if (Media::isVideo(path)) {
-            type = QStringLiteral("video");
+            type = Media::isAudio(path) ? QStringLiteral("audio") : QStringLiteral("video");
         } else if (Media::isPdf(path)) {
             type = QStringLiteral("pdf");
         } else {
@@ -755,7 +756,7 @@ QJsonArray McpServer::imageInfo(const QJsonObject &args)
                      {QStringLiteral("modified"), fi.lastModified().toString(Qt::ISODate)}};
 
     if (Media::isVideo(path)) {
-        info.insert(QStringLiteral("type"), QStringLiteral("video"));
+        info.insert(QStringLiteral("type"), Media::isAudio(path) ? QStringLiteral("audio") : QStringLiteral("video"));
     } else if (Media::isPdf(path)) {
         info.insert(QStringLiteral("type"), QStringLiteral("pdf"));
         info.insert(QStringLiteral("pages"), Media::pdfPageCount(path));

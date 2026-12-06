@@ -26,12 +26,35 @@ const QStringList &videoSuffixes()
     return list;
 }
 
+// Musik/Ton: spielt mpv wie ein Video ab. KiekAn! trägt sich dafür bewusst
+// nicht als Standardprogramm ein (weder .desktop noch Dateizuordnung).
+const QStringList &audioSuffixes()
+{
+    static const QStringList list = {
+        QStringLiteral("mp3"), QStringLiteral("m4a"), QStringLiteral("aac"), QStringLiteral("flac"),
+        QStringLiteral("ogg"), QStringLiteral("oga"), QStringLiteral("opus"), QStringLiteral("wav"),
+        QStringLiteral("wma"),
+    };
+    return list;
+}
+
 } // namespace
+
+bool isAudio(const QString &path)
+{
+#ifdef KIEKAN_HAVE_MPV
+    return audioSuffixes().contains(QFileInfo(path).suffix().toLower());
+#else
+    Q_UNUSED(path);
+    return false;
+#endif
+}
 
 bool isVideo(const QString &path)
 {
 #ifdef KIEKAN_HAVE_MPV
-    return videoSuffixes().contains(QFileInfo(path).suffix().toLower());
+    const QString suffix = QFileInfo(path).suffix().toLower();
+    return videoSuffixes().contains(suffix) || audioSuffixes().contains(suffix);
 #else
     Q_UNUSED(path);
     return false;
@@ -61,6 +84,8 @@ QStringList allNameFilters()
     QStringList filters = imageNameFilters();
 #ifdef KIEKAN_HAVE_MPV
     for (const QString &s : videoSuffixes())
+        filters << QStringLiteral("*.") + s;
+    for (const QString &s : audioSuffixes())
         filters << QStringLiteral("*.") + s;
 #endif
     return filters;

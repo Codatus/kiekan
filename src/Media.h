@@ -6,11 +6,12 @@
 
 #include <QStringList>
 
-// Welche Dateien KiekAn! kennt (Bilder, PDFs, Videos) – gemeinsam für
+// Welche Dateien KiekAn! kennt (Bilder, PDFs, Videos, Audio) – gemeinsam für
 // Hauptfenster und KI-Schnittstelle.
 namespace Media {
 
-bool isVideo(const QString &path);
+bool isVideo(const QString &path);   // alles, was mpv abspielt – auch Audio
+bool isAudio(const QString &path);   // nur Ton (MP3, FLAC, …)
 bool isPdf(const QString &path);
 
 QStringList imageNameFilters();   // inkl. PDF, falls unterstützt
