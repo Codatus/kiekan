@@ -62,6 +62,8 @@ private:
     QSpinBox *m_quality;
     QCheckBox *m_resize;
     QSpinBox *m_maxSize;
+    QComboBox *m_resizeMode;   // höchstens … Pixel / auf … Prozent
+    QSpinBox *m_percent;
     QCheckBox *m_autoLevels;
     QCheckBox *m_grayscale;
     QCheckBox *m_keepMeta;

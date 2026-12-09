@@ -211,16 +211,28 @@ QWidget *BatchDialog::createConvertPage()
     m_quality->setValue(settings.value(QStringLiteral("batch/quality"), settings.value(QStringLiteral("jpegQuality"), 90)).toInt());
     form->addRow(tr("Qualität (JPEG, WebP, AVIF, HEIC):"), m_quality);
 
-    m_resize = new QCheckBox(tr("Verkleinern auf höchstens"), page);
+    m_resize = new QCheckBox(tr("Verkleinern"), page);
     m_resize->setChecked(settings.value(QStringLiteral("batch/resize"), false).toBool());
+    m_resizeMode = new QComboBox(page);
+    m_resizeMode->addItem(tr("auf höchstens"), QStringLiteral("pixels"));
+    m_resizeMode->addItem(tr("auf"), QStringLiteral("percent"));
+    m_resizeMode->setCurrentIndex(std::max(0, m_resizeMode->findData(settings.value(QStringLiteral("batch/resizeMode")).toString())));
+    m_resizeMode->setAccessibleName(tr("Art des Verkleinerns"));
     m_maxSize = new QSpinBox(page);
     m_maxSize->setRange(16, 100000);
     m_maxSize->setSuffix(tr(" Pixel (längste Seite)"));
     m_maxSize->setValue(settings.value(QStringLiteral("batch/maxSize"), 1920).toInt());
     m_maxSize->setAccessibleName(tr("Längste Seite in Pixeln"));
+    m_percent = new QSpinBox(page);
+    m_percent->setRange(1, 99);
+    m_percent->setSuffix(tr(" % der Originalgröße"));
+    m_percent->setValue(settings.value(QStringLiteral("batch/percent"), 50).toInt());
+    m_percent->setAccessibleName(tr("Neue Größe in Prozent"));
     auto *sizeRow = new QHBoxLayout;
     sizeRow->addWidget(m_resize);
+    sizeRow->addWidget(m_resizeMode);
     sizeRow->addWidget(m_maxSize, 1);
+    sizeRow->addWidget(m_percent, 1);
     form->addRow(tr("Größe:"), sizeRow);
 
     m_autoLevels = new QCheckBox(tr("Automatische Farbkorrektur"), page);
@@ -270,6 +282,7 @@ QWidget *BatchDialog::createConvertPage()
 
     connect(m_format, &QComboBox::currentIndexChanged, this, &BatchDialog::updateConvertState);
     connect(m_resize, &QCheckBox::toggled, this, &BatchDialog::updateConvertState);
+    connect(m_resizeMode, &QComboBox::currentIndexChanged, this, &BatchDialog::updateConvertState);
     return page;
 }
 
@@ -381,7 +394,12 @@ void BatchDialog::updateConvertState()
                           || f == QLatin1String("heic"));
     m_combinePdf->setEnabled(f == QLatin1String("pdf"));
     m_searchable->setEnabled(f == QLatin1String("pdf"));
+    const bool percent = m_resizeMode->currentData().toString() == QLatin1String("percent");
+    m_resizeMode->setEnabled(m_resize->isChecked());
     m_maxSize->setEnabled(m_resize->isChecked());
+    m_percent->setEnabled(m_resize->isChecked());
+    m_maxSize->setVisible(!percent);
+    m_percent->setVisible(percent);
     if (!m_worker)
         m_run->setText(m_tabs->currentIndex() == 0 ? tr("Umwandeln") : tr("Umbenennen"));
     m_run->setEnabled(m_list->count() > 0 || m_worker);
@@ -436,7 +454,9 @@ void BatchDialog::startConvert()
     options.format = m_format->currentData().toString();
     options.outputDir = QDir::fromNativeSeparators(m_outDir->text().trimmed());
     options.quality = m_quality->value();
-    options.maxSize = m_resize->isChecked() ? m_maxSize->value() : 0;
+    const bool percent = m_resizeMode->currentData().toString() == QLatin1String("percent");
+    options.maxSize = m_resize->isChecked() && !percent ? m_maxSize->value() : 0;
+    options.scalePercent = m_resize->isChecked() && percent ? m_percent->value() : 0;
     options.overwrite = m_overwrite->isChecked();
     options.keepMetadata = m_keepMeta->isChecked();
     options.searchable = m_searchable->isChecked();
@@ -455,6 +475,8 @@ void BatchDialog::startConvert()
     s.setValue(QStringLiteral("batch/quality"), options.quality);
     s.setValue(QStringLiteral("batch/resize"), m_resize->isChecked());
     s.setValue(QStringLiteral("batch/maxSize"), m_maxSize->value());
+    s.setValue(QStringLiteral("batch/resizeMode"), m_resizeMode->currentData().toString());
+    s.setValue(QStringLiteral("batch/percent"), m_percent->value());
     s.setValue(QStringLiteral("batch/autoLevels"), m_autoLevels->isChecked());
     s.setValue(QStringLiteral("batch/grayscale"), m_grayscale->isChecked());
     s.setValue(QStringLiteral("batch/keepMeta"), m_keepMeta->isChecked());

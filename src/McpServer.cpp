@@ -133,6 +133,7 @@ const char *kToolsJson = R"JSON([
    "format":{"type":"string","enum":["jpg","png","webp","tif","bmp","avif","heic","pdf"],"description":"avif/heic only if the system has the encoder; pdf: one PDF per input (searchable where KiekAn! stored recognized text)"},
    "quality":{"type":"integer","default":90},
    "max_size":{"type":"integer","description":"Longest side in pixels; larger images are scaled down"},
+   "scale_percent":{"type":"integer","description":"Scale every image to this percentage of its size (1..99); instead of max_size"},
    "operations":{"type":"array","items":{"type":"object"}},
    "overwrite":{"type":"boolean","default":false}},
   "required":["output_dir","format"]}},
@@ -1016,6 +1017,11 @@ QJsonArray McpServer::convertBatch(const QJsonObject &args)
 
     const int quality = integer(args, "quality", 90);
     const int maxSize = integer(args, "max_size", 0);
+    const int scalePercent = integer(args, "scale_percent", 0);
+    if (scalePercent != 0 && (scalePercent < 1 || scalePercent > 99))
+        fail(QStringLiteral("scale_percent must be between 1 and 99"));
+    if (scalePercent != 0 && maxSize > 0)
+        fail(QStringLiteral("give either max_size or scale_percent, not both"));
     const bool overwrite = boolean(args, "overwrite", false);
     const QJsonArray ops = args.value(QLatin1String("operations")).toArray();
 
@@ -1024,6 +1030,7 @@ QJsonArray McpServer::convertBatch(const QJsonObject &args)
     options.outputDir = outDir;
     options.quality = quality;
     options.maxSize = maxSize;
+    options.scalePercent = scalePercent;
     options.overwrite = overwrite;
     options.operations = ops;
     // Operationen vorab prüfen, damit ein Tippfehler nicht jede Datei scheitern lässt

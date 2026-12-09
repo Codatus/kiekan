@@ -23,6 +23,7 @@ struct Options
     QString outputDir;
     int quality = 90;
     int maxSize = 0;                          // längste Seite, 0 = unverändert
+    int scalePercent = 0;                     // stattdessen auf so viel Prozent, 0 = unverändert
     bool overwrite = false;
     bool keepMetadata = true;
     QJsonArray operations;                    // wie edit_image (EditOps)

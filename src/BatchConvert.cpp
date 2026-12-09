@@ -56,6 +56,24 @@ QStringList writableFormats()
 
 namespace {
 
+// Verkleinern nach den Optionen: auf eine längste Seite oder um einen Prozentsatz
+QImage resized(const QImage &image, const Options &options)
+{
+    if (options.scalePercent > 0 && options.scalePercent < 100) {
+        const QSize target(std::max(1, qRound(image.width() * options.scalePercent / 100.0)),
+                           std::max(1, qRound(image.height() * options.scalePercent / 100.0)));
+        return image.scaled(target, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    }
+    if (options.maxSize > 0)
+        return EditOps::scaledToMax(image, options.maxSize);
+    return image;
+}
+
+bool resizes(const Options &options)
+{
+    return (options.scalePercent > 0 && options.scalePercent < 100) || options.maxSize > 0;
+}
+
 // Seite für eine PDF: Bild wie bei der Umwandlung, dazu der in der Datei
 // gespeicherte Text – oder, mit `searchable`, frisch erkannter.
 PdfExport::Page pdfPage(const Item &item, const Options &options, QString *error)
@@ -72,8 +90,7 @@ PdfExport::Page pdfPage(const Item &item, const Options &options, QString *error
         *error = e.message;
         return page;
     }
-    if (options.maxSize > 0)
-        page.image = EditOps::scaledToMax(page.image, options.maxSize);
+    page.image = resized(page.image, options);
     if (!Media::isPdf(item.input))
         page.text = PdfExport::scaled(Metadata::readTextLayer(item.input), page.image.size());
     if (page.text.isEmpty() && options.searchable && Ocr::available()) {
@@ -250,7 +267,7 @@ Outcome convert(const Item &item, const Options &options)
     // PNG/TIFF ohne Bearbeitung: 16 Bit je Kanal erhalten, wenn das Original sie hat
     const QByteArray outFormat = writerFormat(item.output);
     if (r.deepColor && (outFormat == "png" || outFormat == "tiff") && options.operations.isEmpty()
-        && options.maxSize <= 0 && item.page == 0) {
+        && !resizes(options) && item.page == 0) {
         const QImage deep = ImageLoader::readFullDepth(item.input);
         if (!deep.isNull()) {
             const QString error = writeImage(deep, item.output, options.quality, options.keepMetadata ? item.input : QString());
@@ -265,8 +282,7 @@ Outcome convert(const Item &item, const Options &options)
     } catch (const EditOps::Error &e) {
         return {Outcome::Failed, e.message, {}};
     }
-    if (options.maxSize > 0)
-        img = EditOps::scaledToMax(img, options.maxSize);
+    img = resized(img, options);
     const QString error = writeImage(img, item.output, options.quality, options.keepMetadata ? item.input : QString());
     if (!error.isEmpty())
         return {Outcome::Failed, error, {}};

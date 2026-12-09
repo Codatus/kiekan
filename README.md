@@ -211,7 +211,7 @@ Programme diese Einstellung nicht selbst ändern; der Reiter „Dateizuordnung�
   Nachfrage „Änderungen speichern?“ lässt sich in den Einstellungen einschalten
   (ein eingefügtes Bild aus der Zwischenablage fragt immer nach)
 - **Stapelverarbeitung** (Taste B): viele Bilder umwandeln (Format, Qualität,
-  Verkleinern, Farbkorrektur, Graustufen, Metadaten) und **umbenennen** nach
+  Verkleinern auf eine Pixelgröße oder um einen Prozentsatz, Farbkorrektur, Graustufen, Metadaten) und **umbenennen** nach
   Muster mit Vorschau, Konfliktprüfung und Rücknahme
 - **Diashow** (Taste W) mit einstellbarer Anzeigedauer, Pause mit der Leertaste
 - **Drucken** (Strg+P) mit Druckvorschau, an die Seite angepasst

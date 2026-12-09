@@ -205,18 +205,18 @@
     </message>
     <message>
         <location line="+23"/>
-        <location line="+269"/>
+        <location line="+287"/>
         <source>Umwandeln</source>
         <translation>Convert</translation>
     </message>
     <message>
-        <location line="-268"/>
-        <location line="+268"/>
+        <location line="-286"/>
+        <location line="+286"/>
         <source>Umbenennen</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-275"/>
         <source>Schließen</source>
         <translation>Close</translation>
     </message>
@@ -291,12 +291,11 @@
         <translation>PDF:</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Verkleinern auf höchstens</source>
-        <translation>Shrink to at most</translation>
+        <translation type="vanished">Shrink to at most</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source> Pixel (längste Seite)</source>
         <translation> pixels (longest side)</translation>
     </message>
@@ -306,7 +305,7 @@
         <translation>Longest side in pixels</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+11"/>
         <source>Größe:</source>
         <translation>Size:</translation>
     </message>
@@ -357,12 +356,42 @@
         <translation>Output folder</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-53"/>
         <source>Qualität (JPEG, WebP, AVIF, HEIC):</source>
         <translation>Quality (JPEG, WebP, AVIF, HEIC):</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+2"/>
+        <source>Verkleinern</source>
+        <translation>Scale down</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>auf höchstens</source>
+        <translation>to at most</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>auf</source>
+        <translation>to</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Art des Verkleinerns</source>
+        <translation>How to scale down</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source> % der Originalgröße</source>
+        <translation> % of the original size</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Neue Größe in Prozent</source>
+        <translation>New size in percent</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Zielordner wählen</source>
         <translation>Choose output folder</translation>
     </message>
@@ -382,7 +411,7 @@
         <translation>The originals stay unchanged; the new files go to the output folder.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Muster:</source>
         <translation>Pattern:</translation>
     </message>
@@ -460,7 +489,7 @@
         </translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+41"/>
         <source>⚠ %1</source>
         <translation>⚠ %1</translation>
     </message>
@@ -481,12 +510,12 @@
         </translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+22"/>
         <source>Bitte einen Zielordner angeben.</source>
         <translation>Please choose an output folder.</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+37"/>
         <source>Abbrechen</source>
         <translation>Cancel</translation>
     </message>
